@@ -15,12 +15,13 @@ Backend in Java (Spring Boot) and PostgreSQL to manage a car catalog and user re
 ## How to run
 1. Make sure **Java 17** and **PostgreSQL** are installed, then create the `auto_review_db` database.
 2. Set these environment variables in your terminal:
-   - `JWT_SECRET` (a secret key at least 32 characters long)
+   - `JWT_SECRET` (a secret key at least 32 characters long, for example generated with `openssl rand -base64 48`)
    - `ADMIN_PASSWORD` (password for the default `admin@autoreview.com` account, e.g., `Admin1234!`)
-   - `API_NINJAS_KEY` (API key from api-ninjas.com)
-   - `BREVO_API_KEY` (API key from brevo.com)
-   - `BREVO_SENDER_EMAIL` (sender email registered on Brevo)
-   - `DB_USERNAME` and `DB_PASSWORD` (optional, defaults to `postgres` with empty password)
+   - `API_NINJAS_KEY` (optional, API key from api-ninjas.com)
+   - `BREVO_API_KEY` (optional, API key from brevo.com)
+   - `BREVO_SENDER_EMAIL` (optional, sender email registered on Brevo)
+   
+   Without the three optional variables the app starts anyway, but no welcome email is sent and the car fuel type is not filled in.
 3. Start the server from the project folder:
    `./mvnw spring-boot:run`
 
